@@ -38,7 +38,7 @@ contract MockACH {
 
     function complete(uint256 jobId, string calldata comment) external {
         require(jobs[jobId].exists, "MockACH: job not found");
-        jobs[jobId].job.status = 3; // Completed
+        jobs[jobId].job.status = IAgentCommerceHub.Status.Completed;
         lastCompletedJobId = jobId;
         lastCompleteComment = comment;
         completeCalls++;
@@ -46,7 +46,7 @@ contract MockACH {
 
     function reject(uint256 jobId, string calldata reason, bool slashProvider) external {
         require(jobs[jobId].exists, "MockACH: job not found");
-        jobs[jobId].job.status = 4; // Rejected
+        jobs[jobId].job.status = IAgentCommerceHub.Status.Rejected;
         lastRejectedJobId = jobId;
         lastRejectReason = reason;
         lastSlash = slashProvider;
@@ -124,13 +124,15 @@ contract PriceVerificationEvaluatorTest is Test {
             client: alice,
             provider: alice,
             evaluator: address(evaluator),
-            status: status,
+            token: address(0),
             budget: 1 ether,
-            expiresAt: block.timestamp + 1 days,
+            expiredAt: block.timestamp + 1 days,
+            serviceId: 0,
+            status: IAgentCommerceHub.Status(status),
             description: "Test job",
             deliverable: deliverable,
-            hook: address(0),
-            serviceId: 0
+            evaluatorNote: "",
+            serviceLinked: false
         });
     }
 

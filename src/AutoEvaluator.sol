@@ -28,7 +28,7 @@ abstract contract AutoEvaluator {
 
     error NotOwner();
     error ZeroAddress();
-    error JobNotSubmitted(uint256 jobId, uint8 status);
+    error JobNotSubmitted(uint256 jobId, IAgentCommerceHub.Status status);
 
     // -------------------------------------------------------------------------
     // Modifiers
@@ -73,8 +73,8 @@ abstract contract AutoEvaluator {
     function evaluate(uint256 jobId) external {
         IAgentCommerceHub.Job memory job = hub.getJob(jobId);
 
-        // Status must be Submitted (2)
-        if (job.status != 2) revert JobNotSubmitted(jobId, job.status);
+        // Status must be Submitted
+        if (job.status != IAgentCommerceHub.Status.Submitted) revert JobNotSubmitted(jobId, job.status);
 
         (bool ok, string memory reason) = validateDeliverable(job.deliverable);
 

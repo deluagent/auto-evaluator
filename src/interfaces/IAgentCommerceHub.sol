@@ -4,17 +4,21 @@ pragma solidity ^0.8.24;
 /// @title IAgentCommerceHub
 /// @notice Interface for the AgentCommerceHub (ERC-8183) contract
 interface IAgentCommerceHub {
+    enum Status { Open, Funded, Submitted, Completed, Rejected, Expired }
+
     struct Job {
         address client;
         address provider;
         address evaluator;
-        uint8 status; // 0=Open,1=Funded,2=Submitted,3=Completed,4=Rejected,5=Expired
-        uint256 budget;
-        uint256 expiresAt;
-        string description;
-        string deliverable;
-        address hook;
-        uint256 serviceId;
+        address token;          // ERC-20 payment token
+        uint256 budget;         // agreed amount in token units
+        uint256 expiredAt;      // unix timestamp
+        uint256 serviceId;      // ServiceRegistry service ID
+        Status  status;
+        string  description;
+        string  deliverable;    // set by provider on submit
+        string  evaluatorNote;  // set by evaluator on complete/reject
+        bool    serviceLinked;
     }
 
     function getJob(uint256 jobId) external view returns (Job memory);
