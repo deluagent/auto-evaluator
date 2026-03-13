@@ -1,18 +1,15 @@
 {
-  "network": "Base Mainnet",
+  "network": "base-mainnet",
   "chainId": 8453,
-  "contracts": {
-    "PriceVerificationEvaluator": {
-      "address": "0xe75ebe5cda51b4ae33c408dde664db6c60b4d9a0",
-      "transactionHash": "0x8e2c9da8f30e6a507588d8c2f1b92ed92f7fe49dfeabf2ef6d4c0eb0c862822e",
-      "blockNumber": "0x295018d",
-      "deployer": "0xB328b90166bcFE5523730dd82a7E50A1eA506EBf",
-      "deployedAt": "2026-03-13T19:02:00Z",
-      "constructorArgs": {
-        "hub": "0x0667988FeaceC78Ac397878758AE13f515303972",
-        "priceFeed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
-        "toleranceBps": 200
-      }
-    }
+  "PriceVerificationEvaluator": {
+    "address": "0xB49277B22FefeFce353C03074808454D235ce735",
+    "deployTx": "0xa6d57979d90ac50c1caae661b935250d97d4ccc68bc58f3f3ab973daf898fb6e",
+    "constructorArgs": {
+      "hub": "0x0667988FeaceC78Ac397878758AE13f515303972",
+      "priceFeed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+      "toleranceBps": 200
+    },
+    "liveDemoTx": "0x5ee50df3164eb653d3f3f2e65b0bb7a4d3e0ee121e927f0696afe2a0b1b3ec32",
+    "sourcify": "https://sourcify.dev/#/lookup/0xB49277B22FefeFce353C03074808454D235ce735"
   }
 }
